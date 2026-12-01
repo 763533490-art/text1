@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>关于SYK 🐾</title>
+<style>
+:root{
+  --cream:#FFF9F0; --cream2:#FFF1DC; --card:#FFFFFF;
+  --pink:#FFD3E0; --pink-soft:#FFEDF3; --pink-deep:#EF89A8;
+  --brown:#7C5B50; --brown-light:#A98A7E;
+  --line:#F2D9C8; --yellow:#FFE6A6; --mint:#D6EFE5; --blue:#DCE9F7;
+  --shadow:0 6px 0 #F3DDD0, 0 14px 28px rgba(180,130,110,.13);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100%}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif;
+  color:var(--brown);
+  background-color:var(--cream);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(255,214,228,.55) 0 22px, transparent 23px),
+    radial-gradient(circle at 88% 22%, rgba(255,231,170,.5) 0 16px, transparent 17px),
+    radial-gradient(circle at 20% 68%, rgba(214,239,229,.55) 0 14px, transparent 15px),
+    radial-gradient(circle at 82% 82%, rgba(220,233,247,.6) 0 20px, transparent 21px),
+    radial-gradient(rgba(242,217,200,.55) 1.2px, transparent 1.3px);
+  background-size:auto,auto,auto,auto,26px 26px;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:470px;margin:0 auto;padding:18px 16px 46px;position:relative}
+.hero{position:relative;text-align:center;padding:14px 0 8px}
+.hero .cloud{position:absolute;opacity:.85}
+.c1{width:64px;left:-2px;top:6px}
+.c2{width:46px;right:0;top:28px}
+.pets{display:flex;align-items:flex-end;justify-content:center;gap:6px;height:104px}
+.pets svg{filter:drop-shadow(0 5px 0 rgba(233,196,178,.45))}
+.cat{width:112px;height:104px;animation:bob 3.4s ease-in-out infinite}
+.dog{width:84px;height:78px;animation:bob 3.4s ease-in-out infinite .5s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+.spark{position:absolute;font-size:15px;color:#F3B6C9}
+.s1{left:12%;top:16px}.s2{right:14%;top:8px;color:#F0CE86}.s3{right:22%;top:74px;color:#B9DCCB}
+h1{font-size:21px;margin:6px 0 6px;letter-spacing:.03em;font-weight:800}
+.sub{font-size:12.5px;line-height:1.75;color:var(--brown-light);margin:0 auto;max-width:310px}
+.ribbon{
+  display:inline-block;margin-top:12px;background:var(--pink-soft);border:1.5px dashed #F0B6C9;
+  color:#D87898;font-size:11.5px;padding:5px 14px;border-radius:999px;font-weight:700
+}
+.progress{display:flex;align-items:center;gap:10px;margin:20px 2px 16px}
+.pbar{flex:1;height:12px;background:#FBE7DA;border-radius:999px;position:relative;overflow:visible;border:1.5px solid #F1D3C0}
+.pfill{height:100%;background:linear-gradient(90deg,#FFC2D6,#F58BA8);border-radius:999px;width:0;transition:width .35s cubic-bezier(.3,1.4,.5,1)}
+.pcat{position:absolute;top:-13px;font-size:20px;transform:translateX(-50%);transition:left .35s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(0 2px 0 rgba(200,140,120,.3))}
+.pnum{font-size:11.5px;color:var(--brown-light);white-space:nowrap;font-weight:700;min-width:52px;text-align:right}
+.card{
+  background:var(--card);border:2px solid var(--line);border-radius:26px;
+  padding:22px 19px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden
+}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:repeating-linear-gradient(90deg,var(--pink) 0 14px,#FFF6E6 14px 28px)}
+.qhead{display:flex;align-items:center;gap:9px;margin:8px 0 4px}
+.qbadge{
+  width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:var(--yellow);
+  display:grid;place-items:center;font-size:12px;font-weight:800;color:#9A7442;border:1.5px solid #F0D494
+}
+.qtag{font-size:11px;color:#C79A86;letter-spacing:.08em;font-weight:700}
+.qtext{font-size:17px;line-height:1.6;font-weight:800;margin:10px 0 18px;letter-spacing:.01em}
+.opts{display:flex;flex-direction:column;gap:11px}
+.opt{
+  width:100%;text-align:left;border:2px solid #F3E1D5;background:#FFFCF8;
+  border-radius:18px;padding:13px 14px;font-size:14.5px;color:var(--brown);font-weight:600;
+  display:flex;align-items:center;gap:11px;cursor:pointer;transition:.18s;
+  box-shadow:0 3px 0 #F6E7DC;font-family:inherit;line-height:1.45
+}
+.opt:active{transform:translateY(2px);box-shadow:0 1px 0 #F6E7DC}
+.opt .letter{
+  width:25px;height:25px;flex:0 0 25px;border-radius:50%;background:#FFF0E2;color:#C99A7E;
+  display:grid;place-items:center;font-size:12px;font-weight:800;border:1.5px solid #F1DAC7
+}
+.opt.on{background:var(--pink-soft);border-color:var(--pink-deep);box-shadow:0 3px 0 #F3B9CD}
+.opt.on .letter{background:var(--pink-deep);color:#fff;border-color:var(--pink-deep)}
+.opt.on .tick{margin-left:auto;font-size:15px}
+.txt{
+  width:100%;min-height:132px;border:2px dashed #F0C8D8;background:#FFF9FB;border-radius:18px;
+  padding:14px;font-size:14.5px;font-family:inherit;color:var(--brown);line-height:1.75;
+  resize:vertical;outline:none;transition:.2s
+}
+.txt:focus{border-color:var(--pink-deep);background:#fff;border-style:solid}
+.txt::placeholder{color:#D3B8AB}
+.txt-tip{font-size:11px;color:#C6A798;margin-top:9px;line-height:1.7}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;min-height:34px}
+.back{background:none;border:none;color:var(--brown-light);font-size:12.5px;font-family:inherit;cursor:pointer;padding:6px 2px;font-weight:600}
+.back[disabled]{opacity:.35}
+.hint{font-size:11px;color:#C6A798}
+.btn{
+  display:block;width:100%;border:none;border-radius:20px;padding:15px 18px;
+  font-size:15px;font-weight:800;font-family:inherit;cursor:pointer;letter-spacing:.03em;
+  background:linear-gradient(180deg,#F9A2BC,#EF89A8);color:#fff;
+  box-shadow:0 5px 0 #D9708F,0 12px 20px rgba(220,120,150,.25);transition:.15s
+}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #D9708F}
+.btn.mint{background:linear-gradient(180deg,#9FD9C2,#7FC6AB);box-shadow:0 5px 0 #62A98F,0 12px 20px rgba(110,180,150,.22)}
+.btn.ghost{background:#FFF3E8;color:#B0816D;box-shadow:0 4px 0 #EFD9C7;font-size:13px;padding:12px}
+.btn.small{padding:11px;font-size:12.5px;margin-top:14px}
+.action{margin-top:16px;animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.foot{text-align:center;font-size:11px;color:#CDB2A2;margin-top:22px;line-height:1.8}
+.thanks{text-align:center;padding:30px 22px 26px}
+.thanks .cat{width:126px;height:116px}
+.thanks h2{font-size:19px;margin:14px 0 8px}
+.thanks p{font-size:13px;line-height:1.9;color:var(--brown-light);margin:0 auto;max-width:290px}
+.stamp{
+  display:inline-block;margin:18px 0 4px;border:2px dashed #E9A9C0;color:#DE8AA7;
+  border-radius:14px;padding:8px 16px;font-size:12px;font-weight:800;transform:rotate(-4deg);background:#FFF6F9
+}
+.mini{font-size:11.5px;color:#C9AC9C;margin-top:16px}
+.admin-head{display:flex;align-items:center;gap:10px;margin:6px 0 16px}
+.admin-head .cat{width:52px;height:48px}
+.admin-head h1{font-size:18px;margin:0;text-align:left}
+.admin-head .sub{text-align:left;margin:2px 0 0;font-size:11px}
+.lock{background:#fff;border:2px solid var(--line);border-radius:22px;padding:22px 19px;box-shadow:var(--shadow)}
+.lock label{font-size:12.5px;font-weight:700;display:block;margin-bottom:9px}
+.lock input{
+  width:100%;border:2px solid #F1DACA;border-radius:14px;padding:12px 14px;font-size:15px;
+  font-family:inherit;color:var(--brown);background:#FFFCF8;outline:none;margin-bottom:14px
+}
+.lock input:focus{border-color:var(--pink-deep)}
+.err{font-size:12px;color:#D9708F;margin-top:10px;min-height:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}
+.stat{background:#fff;border:2px solid var(--line);border-radius:18px;padding:13px 6px;text-align:center;box-shadow:0 4px 0 #F3DDD0}
+.stat b{display:block;font-size:22px;color:var(--pink-deep);line-height:1.2}
+.stat span{font-size:10.5px;color:var(--brown-light)}
+.sec{background:#fff;border:2px solid var(--line);border-radius:22px;padding:17px 16px;margin:12px 0;box-shadow:0 4px 0 #F3DDD0}
+.sec h3{font-size:13.5px;margin:0 0 14px;display:flex;align-items:center;gap:7px}
+.sec h3::before{content:"🎀";font-size:13px}
+.qrow{padding:11px 0;border-bottom:1px dashed #F3E2D6}
+.qrow:last-child{border-bottom:none;padding-bottom:2px}
+.qrow .t{font-size:12.5px;font-weight:700;display:flex;justify-content:space-between;gap:8px;line-height:1.5}
+.qrow .t em{font-style:normal;color:var(--pink-deep);white-space:nowrap;font-size:12px}
+.track{height:8px;background:#FBEDE3;border-radius:999px;margin:8px 0 7px;overflow:hidden}
+.track i{display:block;height:100%;background:linear-gradient(90deg,#FFC9DA,#F28FAC);border-radius:999px}
+.bars{display:flex;flex-direction:column;gap:4px}
+.bar{display:flex;align-items:center;gap:7px;font-size:10.5px;color:#AC8D7F}
+.bar .lb{width:14px;flex:0 0 14px;font-weight:800}
+.bar .bg{flex:1;height:6px;background:#F7ECE3;border-radius:999px;overflow:hidden}
+.bar .bg i{display:block;height:100%;background:#E9C7B4;border-radius:999px}
+.bar.right .bg i{background:#8FCBB2}
+.bar.right .lb{color:#5FA98D}
+.bar .n{width:22px;text-align:right;flex:0 0 22px}
+.paper{border:1.5px solid #F2E0D3;border-radius:15px;padding:11px 12px;margin-bottom:9px;background:#FFFCF8}
+.paper .p1{display:flex;justify-content:space-between;font-size:12px;font-weight:700}
+.paper .p1 span{color:var(--pink-deep)}
+.paper .p2{font-size:10.5px;color:#B99B8C;margin-top:4px;line-height:1.7;word-break:break-all}
+.paper .answer{font-size:12.5px;color:var(--brown);line-height:1.8;margin-top:7px;white-space:pre-wrap;word-break:break-word}
+.dots{display:flex;gap:3px;margin-top:7px;flex-wrap:wrap}
+.dots i{width:14px;height:14px;border-radius:50%;font-size:8px;display:grid;place-items:center;font-style:normal;background:#F3DFD2;color:#B08D7C}
+.dots i.ok{background:#BFE6D3;color:#3E8B6C}
+.dots i.no{background:#FAD3DC;color:#C46880}
+.admin-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.admin-actions .btn{flex:1;min-width:130px;font-size:12.5px;padding:12px}
+.empty{text-align:center;font-size:12.5px;color:#BC9E8E;padding:22px 0;line-height:1.9}
+.toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:#7C5B50;color:#fff;font-size:12.5px;padding:10px 18px;border-radius:999px;
+  transition:.25s;z-index:99;box-shadow:0 8px 20px rgba(90,60,50,.25);max-width:86%;text-align:center
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   主人配置区 —— 只改这里就够了
+   ============================================================ */
+const CONFIG = {
+  title: '关于SYK',
+  subtitle: 'SYK个人制作，填完找SYK兑奖',
+  badge: '🐾 共 50 题 · 选择题 40 + 悄悄话 10',
+
+  // 管理后台口令：一定改成只有你知道的一串
+  adminKey: 'onlyme',
+
+  // 留空 = 演示模式（数据存在本机浏览器，用来预览）
+  // 填上后端地址（如 https://你的域名/api）= 正式模式，答卷发给服务器
+  apiEndpoint: '',
+
+  /* ⚠️⚠️ 下面 40 个 0 全是占位答案，务必换成 SYK 的真实答案！
+     0=A  1=B  2=C  3=D，按前 40 道选择题顺序一一对应。
+     只有 2 个选项的题（第 1/4/5/7 题）只能填 0 或 1。
+     后 10 道描述题没有标准答案，不参与评分，不写在这里。
+     正式上线请删掉这一行，正确答案改放在 收集端_server.py 的 ANSWER_KEY 里。 */
+  demoAnswers: [
+    0,0,0,0,0,0,0,0,0,0,   // 第 1～10 题
+    0,0,0,0,0,0,0,0,0,0,   // 第 11～20 题
+    0,0,0,0,0,0,0,0,0,0,   // 第 21～30 题
+    0,0,0,0,0,0,0,0,0,0    // 第 31～40 题
+  ],
+
+  /* 有 options = 选择题（2 或 4 个选项都行）；没有 options = 描述题（打字） */
+  questions: [
+    { q:'我喜欢拿铁还是美式？', options:['拿铁','美式'] },
+    { q:'我空余时间喜欢干什么？', options:['看电影','看书','听歌','打游戏'] },
+    { q:'我排解情绪的方式是？', options:['打一天游戏','找人吐槽','和家里人吐槽','听听歌'] },
+    { q:'我走路喜欢看手机还是观察周围？', options:['看手机','观察周围'] },
+    { q:'我喜欢戴耳机还是外放声音？', options:['戴耳机','外放'] },
+    { q:'我喜欢哪个数字？', options:['3','6','7','9'] },
+    { q:'坐高铁喜欢靠窗还是过道？', options:['靠窗','过道'] },
+    { q:'我更喜欢吃的菜是哪个口味？', options:['甜口','咸口','辣口','酸辣口'] },
+    { q:'出门会随身携带纸巾吗？', options:['从来不带','偶尔带','一直带','擦嘴用手'] },
+    { q:'会不会偷偷的哭？', options:['从来不会','偶尔会','天天哭','想哭就哭'] },
+    { q:'我是形式主义还是实用主义？', options:['形式主义','实用主义','分情况','不知道'] },
+    { q:'睡觉手机会静音吗？', options:['会','会开免打扰','免打扰但是除了微信','不会'] },
+    { q:'喜欢穿深色还是浅色？', options:['深色','随便穿','固定搭配','浅色'] },
+    { q:'我怕冷还是怕热？', options:['怕冷','怕热','都不怕','自己发热'] },
+    { q:'我讨厌吃什么？', options:['榴莲','嘲炒饭','米豆腐','腊肉'] },
+    { q:'平常喜欢吃蒸菜还是炒菜', options:['蒸菜','炒菜','火锅','烤肉'] },
+    { q:'喜欢什么天气', options:['晴天','阴天','雨天','多云'] },
+    { q:'喜欢哪个季节', options:['春','夏','秋','冬'] },
+    { q:'喜欢热饮还是冷饮', options:['热饮','常温','热饮放凉','冷饮'] },
+    // ⚠️ 第 20 题你还没给题干和选项，下面是占位，记得补上～
+    { q:'（第 20 题先留个位置，等 SYK 补上～）', options:['A 待补充','B 待补充','C 待补充','D 待补充'] },
+    { q:'最喜欢谁的歌', options:['周杰伦','赵雷','薛之谦','陈奕迅'] },
+    { q:'喜欢吃硬一点的米饭还是软一点的', options:['硬一点','刚刚好','软一点','加水'] },
+    { q:'一般吃什么辣度', options:['微辣','中辣','爆辣','变态'] },
+    { q:'喜欢纸质书还是电子书', options:['电子书','都可以','纸质书','不看书'] },
+    { q:'我的输入法', options:['九键','二十六键','手写','语音输入'] },
+    { q:'最擅长的运动', options:['羽毛球','乒乓球','公路车','跑步'] },
+    { q:'喜欢独处还是和朋友一起', options:['独处','有没有人都可以','有特定的人','和朋友一起'] },
+    { q:'我的朋友多不多', options:['多','有量无质','不知道','少'] },
+    { q:'喜欢纯牛奶还是酸奶', options:['纯牛奶','不喝牛奶','优酸乳','酸奶'] },
+    { q:'喜欢的颜色', options:['黄色','蓝色','粉色','黑色'] },
+    { q:'遇到难题会先自己琢磨还是找别人帮忙', options:['靠自己','找人帮忙','不知道','他是超人没遇到过难题'] },
+    { q:'平时会拍vlog记录生活吗', options:['不会','偶尔','经常','母鸡'] },
+    { q:'最害怕的事情是什么', options:['自己一个人','不稳定','被批评否定','摔车'] },
+    { q:'向往的职业', options:['硬件','软件','公务员','大专老师'] },
+    { q:'MBTI是什么', options:['ISFP','ESFP','ESFJ','ISFJ'] },
+    { q:'最近开心吗', options:['很开心','偶尔不开心','很不开心','不知道没跟我说过'] },
+    { q:'膝盖的伤疤怎么来的', options:['走路摔的','骑摩托摔的','打架摔的','骑公路车摔的'] },
+    { q:'平常会看什么', options:['综艺','访谈节目','动漫','动物世界'] },
+    { q:'胃痛会在什么时候', options:['运动后','喝凉水后','换季降温前后','生气后'] },
+    { q:'出门必带的东西', options:['包包','镜子','纸巾','充电宝'] },
+
+    // ---------- 第 41～50 题：描述题 ----------
+    { q:'会主动发现我的小情绪吗？' },
+    { q:'我做过什么事让你最开心' },
+    { q:'会发现我生气吗，我生气的时候你在想什么' },
+    { q:'下次约会想去哪里' },
+    { q:'我有哪些变化' },
+    { q:'我是不是有哪里做的不好' },
+    { q:'我的秘密' },
+    { q:'我们现在的相处状态和你最开始想得一样吗' },
+    { q:'你觉得我最近一直在焦虑担心，让我不开心的事' },
+    { q:'喜不喜欢我' }
+  ]
+};
+
+const LETTERS = ['A','B','C','D','E','F'];
+const STORE = 'love_quiz_responses_v2';
+const isDemo = !CONFIG.apiEndpoint;
+const isAdminView = new URLSearchParams(location.search).get('view') === 'admin';
+const N = CONFIG.questions.length;
+const isText = q => !q.options;
+const choiceIdx = CONFIG.questions.map((q,i)=>isText(q)?-1:i).filter(i=>i>=0);
+const CHOICE_N = choiceIdx.length;
+const TEXT_START = choiceIdx.length;
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+/* ---------- 原创小猫 / 小狗（内联 SVG，无外链、不侵权） ---------- */
+function catSVG(cls){
+  return `<svg class="${cls}" viewBox="0 0 120 112" xmlns="http://www.w3.org/2000/svg" aria-label="小猫">
+    <ellipse cx="60" cy="104" rx="34" ry="5" fill="#F1D6C6" opacity=".7"/>
+    <path d="M22 44 L20 16 L44 32 Z" fill="#fff" stroke="#7C5B50" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M98 44 L100 16 L76 32 Z" fill="#fff" stroke="#7C5B50" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M27 38 L26 24 L38 33 Z" fill="#FFC9DA"/>
+    <path d="M93 38 L94 24 L82 33 Z" fill="#FFC9DA"/>
+    <ellipse cx="60" cy="60" rx="43" ry="37" fill="#fff" stroke="#7C5B50" stroke-width="2.6"/>
+    <ellipse cx="38" cy="70" rx="8" ry="5" fill="#FFD3E0" opacity=".85"/>
+    <ellipse cx="82" cy="70" rx="8" ry="5" fill="#FFD3E0" opacity=".85"/>
+    <ellipse cx="44" cy="56" rx="3.4" ry="4.6" fill="#7C5B50"/>
+    <ellipse cx="76" cy="56" rx="3.4" ry="4.6" fill="#7C5B50"/>
+    <circle cx="45.2" cy="54.4" r="1.2" fill="#fff"/>
+    <circle cx="77.2" cy="54.4" r="1.2" fill="#fff"/>
+    <path d="M57 65 q3 3 6 0" stroke="#E9A38F" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <g stroke="#7C5B50" stroke-width="1.8" stroke-linecap="round">
+      <path d="M18 60 L33 62"/><path d="M17 68 L32 68"/><path d="M102 60 L87 62"/><path d="M103 68 L88 68"/>
+    </g>
+    <g transform="translate(86,26) rotate(12)">
+      <path d="M0 8 L-12 1 L-12 15 Z" fill="#F58BA8" stroke="#D9708F" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M0 8 L12 1 L12 15 Z" fill="#F58BA8" stroke="#D9708F" stroke-width="1.6" stroke-linejoin="round"/>
+      <circle cx="0" cy="8" r="5" fill="#FFE6A6" stroke="#D9708F" stroke-width="1.6"/>
+    </g>
+    <path d="M32 92 q28 12 56 0" stroke="#F1D6C6" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </svg>`;
+}
+function dogSVG(cls){
+  return `<svg class="${cls}" viewBox="0 0 100 92" xmlns="http://www.w3.org/2000/svg" aria-label="小狗">
+    <ellipse cx="50" cy="86" rx="28" ry="4.5" fill="#F1D6C6" opacity=".7"/>
+    <path d="M18 34 Q4 30 8 52 Q12 66 24 60 Z" fill="#E9B98F" stroke="#7C5B50" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M82 34 Q96 30 92 52 Q88 66 76 60 Z" fill="#E9B98F" stroke="#7C5B50" stroke-width="2.4" stroke-linejoin="round"/>
+    <ellipse cx="50" cy="48" rx="36" ry="32" fill="#FFF3DF" stroke="#7C5B50" stroke-width="2.6"/>
+    <path d="M50 20 q16 -6 22 10 q-10 10 -22 6 Z" fill="#E9B98F" opacity=".8"/>
+    <ellipse cx="30" cy="57" rx="7" ry="4.5" fill="#FFC9DA" opacity=".8"/>
+    <ellipse cx="70" cy="57" rx="7" ry="4.5" fill="#FFC9DA" opacity=".8"/>
+    <ellipse cx="37" cy="44" rx="3.2" ry="4.2" fill="#7C5B50"/>
+    <ellipse cx="63" cy="44" rx="3.2" ry="4.2" fill="#7C5B50"/>
+    <circle cx="38" cy="42.6" r="1.1" fill="#fff"/><circle cx="64" cy="42.6" r="1.1" fill="#fff"/>
+    <ellipse cx="50" cy="56" rx="5" ry="4" fill="#7C5B50"/>
+    <path d="M50 60 v4 M50 64 q-6 6 -11 1 M50 64 q6 6 11 1" stroke="#7C5B50" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M46 68 q4 8 8 0 Z" fill="#F58BA8"/>
+    <circle cx="50" cy="80" r="18" fill="#fff" stroke="#7C5B50" stroke-width="2.2"/>
+    <path d="M40 78 q10 8 20 0" stroke="#F1D6C6" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  </svg>`;
+}
+function cloudSVG(cls){
+  return `<svg class="cloud ${cls}" viewBox="0 0 80 40" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 32 q-10 0 -10 -9 q0 -9 11 -9 q2 -12 16 -12 q11 0 15 9 q14 -3 18 8 q10 -1 10 8 q0 5 -10 5 Z"
+      fill="#fff" stroke="#F0D5C4" stroke-width="2" stroke-linejoin="round"/>
+  </svg>`;
+}
+function hero(){
+  return `<div class="hero">
+    ${cloudSVG('c1')}${cloudSVG('c2')}
+    <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✧</span>
+    <div class="pets">${dogSVG('dog')}${catSVG('cat')}</div>
+    <h1>${CONFIG.title}</h1>
+    <p class="sub">${CONFIG.subtitle}</p>
+    <div class="ribbon">${CONFIG.badge}</div>
+  </div>`;
+}
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+/* ================= 答卷页 ================= */
+let state={idx:0,answers:new Array(N).fill(null),submitted:false,locked:false};
+const allChoiceDone=()=>choiceIdx.every(i=>typeof state.answers[i]==='number');
+
+function renderQuiz(){
+  const q=CONFIG.questions[state.idx];
+  const text=isText(q);
+  const pct=state.idx/N*100;
+  const last=state.idx===N-1;
+  const app=document.getElementById('app');
+  const body=text?`
+      <textarea class="txt" id="txt" maxlength="500" placeholder="想写什么就写什么～不用组织语言，只有 SYK 看得到 🐾">${esc(state.answers[state.idx]||'')}</textarea>
+      <div class="txt-tip">这一题没有对错，也不会打分 · 最多 500 字 · 留空也可以</div>`
+  :`<div class="opts">
+        ${q.options.map((o,i)=>`<button class="opt ${state.answers[state.idx]===i?'on':''}" data-i="${i}">
+          <span class="letter">${LETTERS[i]}</span><span>${esc(o)}</span>
+          ${state.answers[state.idx]===i?'<span class="tick">🐾</span>':''}
+        </button>`).join('')}
+      </div>`;
+  const action=(last||text)?`
+      <div class="action"><button class="btn" id="mainBtn">${last?'把卷子悄悄交给 SYK 🐾':'下一题 →'}</button></div>`:'';
+
+  app.innerHTML = hero() + `
+    <div class="progress">
+      <div class="pbar"><div class="pfill" style="width:${pct}%"></div><div class="pcat" style="left:${Math.min(97,Math.max(3,pct))}%">🐱</div></div>
+      <div class="pnum">${state.idx+1} / ${N}</div>
+    </div>
+    <div class="card">
+      <div class="qhead"><div class="qbadge">${String(state.idx+1).padStart(2,'0')}</div><div class="qtag">${text?'写一写 · 没有标准答案':'QUESTION '+String(state.idx+1).padStart(2,'0')}</div></div>
+      <div class="qtext">${esc(q.q)}</div>
+      ${body}
+      <div class="nav">
+        <button class="back" id="back" ${state.idx===0?'disabled':''}>← 上一题</button>
+        <span class="hint">${text?'慢慢写，不着急～':''}</span>
+      </div>
+      ${action}
+    </div>`;
+
+  if(text){
+    document.getElementById('txt').addEventListener('input',e=>{state.answers[state.idx]=e.target.value;});
+  }else{
+    document.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+      if(state.locked) return;
+      state.locked=true;
+      state.answers[state.idx]=+b.dataset.i;
+      if(!last){
+        setTimeout(()=>{state.idx++;state.locked=false;renderQuiz();},220);
+      }else state.locked=false;
+      renderQuiz();
+    }));
+  }
+  const mb=document.getElementById('mainBtn');
+  if(mb) mb.addEventListener('click',()=>{
+    if(last){
+      if(allChoiceDone()) submitQuiz();
+      else toast('前面还有选择题没选完哦～');
+      return;
+    }
+    state.idx++;renderQuiz();window.scrollTo({top:0,behavior:'smooth'});
+  });
+  document.getElementById('back').addEventListener('click',()=>{
+    if(state.idx>0){state.idx--;renderQuiz();window.scrollTo({top:0,behavior:'smooth'});}
+  });
+}
+
+function payload(){
+  return {answers:state.answers.map((a,i)=>isText(CONFIG.questions[i])?String(a??''):a), at:new Date().toISOString()};
+}
+async function submitQuiz(){
+  if(state.submitted) return;
+  const btn=document.getElementById('mainBtn');
+  if(btn){btn.disabled=true;btn.textContent='正在装进小信封…';}
+  try{
+    if(isDemo){
+      const all=JSON.parse(localStorage.getItem(STORE)||'[]');
+      all.push(payload());localStorage.setItem(STORE,JSON.stringify(all));
+    }else{
+      const r=await fetch(CONFIG.apiEndpoint+'/submit',{
+        method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload())
+      });
+      if(!r.ok) throw new Error('network');
+    }
+    state.submitted=true;renderThanks();
+  }catch(e){
+    toast('好像没发出去，检查一下网络再试一次～');
+    if(btn){btn.disabled=false;btn.textContent='把卷子悄悄交给 SYK 🐾';}
+  }
+}
+function renderThanks(){
+  document.getElementById('app').innerHTML = hero() + `
+    <div class="card thanks">
+      ${catSVG('cat')}
+      <h2>答完啦，谢谢你 🐾</h2>
+      <p>谢谢你愿意认真记住这些关于我的小事。<br>卷子已经悄悄飞到 SYK 手里啦，你不用等分数～</p>
+      <div class="stamp">✓ 已收到 · 记得找 SYK 兑奖 🎁</div>
+      <div class="mini">剩下的，就交给我们慢慢聊吧 🎀</div>
+    </div>`;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ================= 数据读取 ================= */
+async function loadSummary(){
+  if(isDemo) return computeSummary(JSON.parse(localStorage.getItem(STORE)||'[]'), CONFIG.demoAnswers);
+  const r=await fetch(CONFIG.apiEndpoint+'/summary?key='+encodeURIComponent(CONFIG.adminKey));
+  if(!r.ok) throw new Error('auth');
+  const d=await r.json();
+  d.qs=CHOICE_N; d.textN=N-TEXT_START;
+  d.textQuestions=CONFIG.questions.slice(TEXT_START).map((q,ti)=>({q:q.q,answers:d.textAnswers?.[ti]||[]}));
+  return d;
+}
+function computeSummary(list,key){
+  const n=list.length;
+  const perQuestion=choiceIdx.map((qi)=>{
+    const counts=[0,0,0,0];let ok=0;
+    list.forEach(p=>{
+      const a=p.answers?.[qi];
+      if(typeof a==='number'&&a>=0&&a<4){counts[a]++;if(a===key[qi])ok++;}
+    });
+    return {counts,ok,rate:n?Math.round(ok/n*100):0,right:key[qi]};
+  });
+  const textQuestions=CONFIG.questions.slice(TEXT_START).map((q,ti)=>({
+    q:q.q,
+    answers:list.map((p,i)=>({id:i+1,at:p.at,text:String(p.answers?.[TEXT_START+ti]??'')}))
+                .filter(a=>a.text.trim()).reverse()
+  }));
+  const papers=list.map((p,i)=>{
+    const detail=choiceIdx.map(qi=>p.answers?.[qi]===key[qi]);
+    const textCount=CONFIG.questions.slice(TEXT_START).filter((_,ti)=>String(p.answers?.[TEXT_START+ti]??'').trim()).length;
+    return {id:i+1,at:p.at,score:detail.filter(Boolean).length,detail,textCount};
+  }).reverse();
+  return {
+    total:n,
+    avg:n?Math.round(papers.reduce((s,p)=>s+p.score,0)/n*10)/10:0,
+    perfect:papers.filter(p=>p.score===CHOICE_N).length,
+    qs:CHOICE_N,textN:N-TEXT_START,perQuestion,textQuestions,papers
+  };
+}
+
+/* ================= 管理页 ================= */
+let adminOK=false, summary=null, showAll=false;
+
+function renderAdmin(){
+  const app=document.getElementById('app');
+  if(!adminOK){
+    app.innerHTML=`
+      <div class="admin-head">${catSVG('cat')}<div><h1>卷子收纳盒 🎀</h1><p class="sub">只有 SYK 能进来看哦</p></div></div>
+      <div class="lock">
+        <label for="key">请输入主人口令</label>
+        <input id="key" type="password" placeholder="••••••" autocomplete="off">
+        <button class="btn" id="unlock">打开小盒子</button>
+        <div class="err" id="err"></div>
+      </div>
+      <div class="foot">这个网址自己收好，别转发给答题的人～</div>`;
+    const go=()=>{
+      const v=document.getElementById('key').value.trim();
+      if(v===CONFIG.adminKey){adminOK=true;refresh();}
+      else document.getElementById('err').textContent='口令不太对，再想想？🐾';
+    };
+    document.getElementById('unlock').addEventListener('click',go);
+    document.getElementById('key').addEventListener('keydown',e=>{if(e.key==='Enter')go();});
+    return;
+  }
+  if(!summary){app.innerHTML='<div class="empty">正在翻小信封…</div>';return;}
+  const s=summary;
+  const list=showAll?s.perQuestion:s.perQuestion.slice(0,8);
+  app.innerHTML=`
+    <div class="admin-head">${catSVG('cat')}<div><h1>卷子收纳盒 🎀</h1><p class="sub">${isDemo?'演示模式 · 数据存在本机浏览器':'正式模式 · 数据来自服务器'}</p></div></div>
+    <div class="stats">
+      <div class="stat"><b>${s.total}</b><span>收到答卷</span></div>
+      <div class="stat"><b>${s.avg}</b><span>平均答对 / ${s.qs}</span></div>
+      <div class="stat"><b>${s.perfect}</b><span>满分份数</span></div>
+    </div>
+    <div class="sec">
+      <h3>选择题 · 她记住了多少（${s.qs} 题）</h3>
+      ${s.total?list.map((p,i)=>{
+        const qi=choiceIdx[i], cnt=CONFIG.questions[qi].options.length;
+        return `<div class="qrow">
+          <div class="t"><span>${qi+1}. ${esc(CONFIG.questions[qi].q)}</span><em>${p.rate}%</em></div>
+          <div class="track"><i style="width:${p.rate}%"></i></div>
+          <div class="bars">
+            ${p.counts.slice(0,cnt).map((c,j)=>`<div class="bar ${j===p.right?'right':''}">
+              <span class="lb">${LETTERS[j]}</span><span class="bg"><i style="width:${s.total?c/s.total*100:0}%"></i></span><span class="n">${c}</span>
+            </div>`).join('')}
+          </div>
+        </div>`;
+      }).join(''):'<div class="empty">还没有人交卷～<br>把答卷网址发给她，等一小会儿再回来 🐾</div>'}
+      ${s.total&&s.qs>8?`<button class="btn ghost small" id="toggle">${showAll?'收起，只看前 8 题':'展开全部 '+s.qs+' 题'}</button>`:''}
+      <div style="font-size:10.5px;color:#B99B8C;margin-top:12px;line-height:1.7">绿色 A/B/C/D 是正确答案，只有这一页看得到。</div>
+    </div>
+    <div class="sec">
+      <h3>悄悄话 · 她写下的话（${s.textN} 题）</h3>
+      ${s.textQuestions.map((t,i)=>`
+        <div class="qrow">
+          <div class="t"><span>${TEXT_START+i+1}. ${esc(t.q)}</span><em>${t.answers.length} 条</em></div>
+          ${t.answers.length?t.answers.map(a=>`
+            <div class="paper" style="margin-top:9px">
+              <div class="p1"><span>第 ${a.id} 份 · ${fmt(a.at)}</span></div>
+              <div class="answer">${esc(a.text)}</div>
+            </div>`).join(''):'<div class="hint" style="margin-top:8px">还没人写这一题～</div>'}
+        </div>`).join('')}
+    </div>
+    <div class="sec">
+      <h3>每一份卷子</h3>
+      ${s.papers.length?s.papers.map(p=>`
+        <div class="paper">
+          <div class="p1"><span>第 ${p.id} 份 · ${fmt(p.at)}</span><span>答对 ${p.score}/${s.qs}</span></div>
+          <div class="dots">${p.detail.map((d,i)=>`<i class="${d?'ok':'no'}" title="第${i+1}题">${i+1}</i>`).join('')}</div>
+          <div class="p2">绿 = 记住了 · 粉 = 还没记住 · 悄悄话写了 ${p.textCount}/${s.textN} 题</div>
+        </div>`).join(''):'<div class="empty">暂时空空的 📮</div>'}
+    </div>
+    <div class="admin-actions">
+      ${isDemo?'<button class="btn mint" id="fake">塞几份示例答卷看效果</button>':''}
+      <button class="btn ghost" id="refresh">刷新</button>
+      ${isDemo?'<button class="btn ghost" id="clear">清空数据</button>':''}
+    </div>
+    <div class="foot">想回到答题页：把网址里的 <b>?view=admin</b> 去掉就好</div>`;
+
+  const tg=document.getElementById('toggle');
+  if(tg) tg.addEventListener('click',()=>{showAll=!showAll;renderAdmin();});
+  const f=document.getElementById('fake');
+  if(f) f.addEventListener('click',()=>{
+    const all=JSON.parse(localStorage.getItem(STORE)||'[]');
+    const samples=['会呀，你一安静我就发现了 🐾','上次你突然给我带那杯热饮的时候','想去海边，就我们两个人','你最近笑得比以前多啦','没有呀，挺好的','想先听你说','慢慢来就好','好像比我想的更踏实一点','别老担心还没发生的事','喜欢呀，超级喜欢'];
+    for(let k=0;k<2;k++){
+      const answers=new Array(N).fill(null);
+      choiceIdx.forEach(qi=>{
+        const cnt=CONFIG.questions[qi].options.length;
+        answers[qi]=Math.random()<.62?CONFIG.demoAnswers[qi]:Math.floor(Math.random()*cnt);
+      });
+      for(let ti=0;ti<N-TEXT_START;ti++){
+        answers[TEXT_START+ti]=Math.random()<.75?samples[(ti+k*3)%samples.length]:'';
+      }
+      all.push({answers,at:new Date(Date.now()-k*3600*1000-60000).toISOString()});
+    }
+    localStorage.setItem(STORE,JSON.stringify(all));
+    toast('塞好啦，往下看看汇总～');refresh();
+  });
+  document.getElementById('refresh').addEventListener('click',refresh);
+  const c=document.getElementById('clear');
+  if(c) c.addEventListener('click',()=>{
+    if(confirm('确定清空所有答卷吗？删了就找不回来咯')){localStorage.removeItem(STORE);refresh();}
+  });
+}
+function fmt(t){
+  if(!t)return '刚刚';
+  const d=new Date(t);
+  return `${d.getMonth()+1}月${d.getDate()}日 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+}
+async function refresh(){
+  try{summary=await loadSummary();}
+  catch(e){toast('读取失败，检查一下后端或口令');summary=null;}
+  renderAdmin();
+}
+
+if(isAdminView) renderAdmin();
+else renderQuiz();
+</script>
+</body>
+</html>

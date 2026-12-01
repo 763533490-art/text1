@@ -163,6 +163,11 @@ h1{font-size:21px;margin:6px 0 6px;letter-spacing:.03em;font-weight:800}
   transition:.25s;z-index:99;box-shadow:0 8px 20px rgba(90,60,50,.25);max-width:86%;text-align:center
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
+.thanks .fallback{
+  max-height:260px;overflow:auto;text-align:left;font-size:11px;line-height:1.7;
+  background:#FFF9F0;border:1px dashed #E4C6B8;border-radius:14px;padding:12px;
+  white-space:pre-wrap;word-break:break-word;color:#6B4C42;margin:14px 0 6px
+}
 .hide{display:none!important}
 </style>
 </head>
@@ -182,8 +187,14 @@ const CONFIG = {
   // 管理后台口令：一定改成只有你知道的一串
   adminKey: 'onlyme',
 
-  // 留空 = 演示模式（数据存在本机浏览器，用来预览）
-  // 填上后端地址（如 https://你的域名/api）= 正式模式，答卷发给服务器
+  /* ============================================================
+     Server酱 Turbo —— 用微信推送代替后台，不用服务器、不用备案
+     把 SendKey 粘在下面引号里（SCT 开头那一串），保存上传即可。
+     留空 = 不推送，只存本机浏览器（自己预览用）。
+     ============================================================ */
+  pushKey: 'SCT487458TpRquVmlY1zG7EcZJ5t6pWofg',
+
+  // 旧的后端方案：不搭服务器就留空，完全不用管这一行
   apiEndpoint: '',
 
   /* ⚠️⚠️ 下面 40 个 0 全是占位答案，务必换成 SYK 的真实答案！
@@ -404,33 +415,110 @@ function renderQuiz(){
 function payload(){
   return {answers:state.answers.map((a,i)=>isText(CONFIG.questions[i])?String(a??''):a), at:new Date().toISOString()};
 }
+/* ============ 微信推送：把答卷拼成一条 Server酱 消息 ============ */
+const p2 = n => String(n).padStart(2,'0');
+function stampOf(d){return `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())} ${p2(d.getHours())}:${p2(d.getMinutes())}`;}
+
+function buildPushTitle(){
+  const now=new Date();
+  return `🐾 新答卷 · ${p2(now.getMonth()+1)}-${p2(now.getDate())} ${p2(now.getHours())}:${p2(now.getMinutes())}`;
+}
+function buildPushText(){
+  const L=[];
+  const doneChoice=choiceIdx.filter(i=>typeof state.answers[i]==='number').length;
+  const doneText=CONFIG.questions.slice(TEXT_START).filter((q,ti)=>String(state.answers[TEXT_START+ti]??'').trim()).length;
+  L.push('### 🐾 恋爱了解度测试 · 新答卷');
+  L.push('');
+  L.push(`**交卷时间**：${stampOf(new Date())}`);
+  L.push(`**完成情况**：选择题 ${doneChoice}/${CHOICE_N} · 描述题 ${doneText}/${N-TEXT_START}`);
+  L.push('');
+  L.push('---');
+  L.push('');
+  L.push('#### 📋 选择题');
+  L.push('');
+  choiceIdx.forEach(qi=>{
+    const q=CONFIG.questions[qi], a=state.answers[qi];
+    L.push(`**${qi+1}. ${q.q}**`);
+    L.push((typeof a==='number'&&q.options[a]!=null) ? `> **${LETTERS[a]}. ${q.options[a]}**` : '> （空着没选）');
+    L.push('');
+  });
+  L.push('#### 💬 描述题');
+  L.push('');
+  CONFIG.questions.forEach((q,qi)=>{
+    if(q.options) return;
+    const t=String(state.answers[qi]??'').trim();
+    L.push(`**${qi+1}. ${q.q}**`);
+    L.push(t ? t.split('\n').map(x=>'> '+x).join('\n') : '> （没写）');
+    L.push('');
+  });
+  let out=L.join('\n');
+  if(out.length>24000) out=out.slice(0,24000)+'\n\n…（太长，后面的截断了）';
+  return out;
+}
+/* POST 到 https://sctapi.ftqq.com/<SendKey>.send ，失败自动重试 3 次 */
+async function pushToWeChat(){
+  const url='https://sctapi.ftqq.com/'+encodeURIComponent(CONFIG.pushKey)+'.send';
+  const body=new URLSearchParams({title:buildPushTitle(),desp:buildPushText()}).toString();
+  for(let i=0;i<3;i++){
+    try{
+      const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});
+      const raw=await r.text();
+      let d=null; try{d=JSON.parse(raw);}catch(_){}
+      if(d&&d.code===0) return true;
+      console.warn('[Server酱] 第'+(i+1)+'次返回',r.status,raw);
+      // 额度用完 / 频率超限，重试也没意义，直接放弃
+      if(r.status===429 || (d&&/上限|频率|limit|quota/i.test(String(d.message||'')))) return false;
+    }catch(e){ console.warn('[Server酱] 第'+(i+1)+'次请求出错',e); }
+    if(i<2) await new Promise(res=>setTimeout(res,1500*(i+1)));
+  }
+  return false;
+}
+
 async function submitQuiz(){
   if(state.submitted) return;
   const btn=document.getElementById('mainBtn');
   if(btn){btn.disabled=true;btn.textContent='正在装进小信封…';}
+  const record=payload();
+  const backup=()=>{
+    try{const all=JSON.parse(localStorage.getItem(STORE)||'[]');all.push(record);localStorage.setItem(STORE,JSON.stringify(all));}catch(_){}
+  };
+
+  /* ① 配了 SendKey → 直接推到你微信 */
+  if(CONFIG.pushKey){
+    backup();                       // 本地也留一份，推送失败还能捞
+    const ok=await pushToWeChat();
+    state.submitted=true;
+    renderThanks(ok);
+    return;
+  }
+
+  /* ② 没配 SendKey：有后端发后端，没后端存本机（预览模式） */
   try{
     if(isDemo){
-      const all=JSON.parse(localStorage.getItem(STORE)||'[]');
-      all.push(payload());localStorage.setItem(STORE,JSON.stringify(all));
+      backup();
     }else{
       const r=await fetch(CONFIG.apiEndpoint+'/submit',{
-        method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload())
+        method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(record)
       });
       if(!r.ok) throw new Error('network');
     }
-    state.submitted=true;renderThanks();
+    state.submitted=true;renderThanks(true);
   }catch(e){
     toast('好像没发出去，检查一下网络再试一次～');
     if(btn){btn.disabled=false;btn.textContent='把卷子悄悄交给 SYK 🐾';}
   }
 }
-function renderThanks(){
+function renderThanks(pushed){
   document.getElementById('app').innerHTML = hero() + `
     <div class="card thanks">
       ${catSVG('cat')}
       <h2>答完啦，谢谢你 🐾</h2>
-      <p>谢谢你愿意认真记住这些关于我的小事。<br>卷子已经悄悄飞到 SYK 手里啦，你不用等分数～</p>
-      <div class="stamp">✓ 已收到 · 记得找 SYK 兑奖 🎁</div>
+      <p>谢谢你愿意认真记住这些关于我的小事。<br>${pushed?'卷子已经悄悄飞到 SYK 手里啦，你不用等分数～':'卷子已经填完了，就差最后一步送出去。'}</p>
+      ${pushed
+        ? `<div class="stamp">✓ 已收到 · 记得找 SYK 兑奖 🎁</div>`
+        : `<div class="stamp">⚠️ 推送没成功</div>
+           <div class="mini">麻烦把下面这段截图发给 SYK，别让这份心意丢了 🐾</div>
+           <pre class="fallback">${esc(buildPushText())}</pre>`}
       <div class="mini">剩下的，就交给我们慢慢聊吧 🎀</div>
     </div>`;
   window.scrollTo({top:0,behavior:'smooth'});
@@ -502,7 +590,7 @@ function renderAdmin(){
   const s=summary;
   const list=showAll?s.perQuestion:s.perQuestion.slice(0,8);
   app.innerHTML=`
-    <div class="admin-head">${catSVG('cat')}<div><h1>卷子收纳盒 🎀</h1><p class="sub">${isDemo?'演示模式 · 数据存在本机浏览器':'正式模式 · 数据来自服务器'}</p></div></div>
+    <div class="admin-head">${catSVG('cat')}<div><h1>卷子收纳盒 🎀</h1><p class="sub">${isDemo?(CONFIG.pushKey?'微信推送模式 · 答卷实时推到你微信':'演示模式 · 数据存在本机浏览器'):'正式模式 · 数据来自服务器'}</p></div></div>
     <div class="stats">
       <div class="stat"><b>${s.total}</b><span>收到答卷</span></div>
       <div class="stat"><b>${s.avg}</b><span>平均答对 / ${s.qs}</span></div>
